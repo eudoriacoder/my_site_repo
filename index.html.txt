@@ -1,0 +1,1340 @@
+<!-- AI 心理专家对话 -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffefee",
+              "error": "#b31b25",
+              "on-primary-fixed": "#004535",
+              "surface-container-low": "#f1f1ee",
+              "primary-container": "#acead3",
+              "on-surface": "#2e2f2d",
+              "tertiary": "#2c5f87",
+              "tertiary-container": "#a1d1fe",
+              "surface-container": "#e8e8e5",
+              "on-secondary": "#ffeff1",
+              "on-primary": "#c5ffe9",
+              "surface": "#f7f6f3",
+              "on-tertiary-fixed": "#003351",
+              "surface-container-high": "#e3e3df",
+              "on-secondary-fixed-variant": "#714e58",
+              "primary": "#296654",
+              "surface-variant": "#ddddd9",
+              "on-secondary-container": "#66454e",
+              "on-secondary-fixed": "#52333c",
+              "inverse-primary": "#bffee6",
+              "error-container": "#fb5151",
+              "secondary-container": "#ffd1dc",
+              "on-surface-variant": "#5b5c5a",
+              "on-error-container": "#570008",
+              "on-tertiary-fixed-variant": "#1a5177",
+              "outline": "#767775",
+              "inverse-surface": "#0d0f0d",
+              "tertiary-fixed": "#a1d1fe",
+              "primary-dim": "#1b5948",
+              "on-primary-fixed-variant": "#256250",
+              "on-primary-container": "#195847",
+              "error-dim": "#9f0519",
+              "secondary-fixed": "#ffd1dc",
+              "secondary-fixed-dim": "#f0c3ce",
+              "tertiary-dim": "#1d537a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#9edbc5",
+              "on-tertiary": "#ebf3ff",
+              "outline-variant": "#adadab",
+              "surface-tint": "#296654",
+              "background": "#f7f6f3",
+              "surface-bright": "#f7f6f3",
+              "surface-container-highest": "#ddddd9",
+              "primary-fixed": "#acead3",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary-fixed-dim": "#93c3ef",
+              "on-tertiary-container": "#0a476d",
+              "secondary": "#75525b",
+              "on-background": "#2e2f2d",
+              "surface-dim": "#d4d5d1",
+              "secondary-dim": "#684650"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f7f6f3; color: #2e2f2d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { background: rgba(247, 246, 243, 0.7); backdrop-filter: blur(24px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex flex-col h-screen w-72 bg-[#f1f1ee] dark:bg-[#1a1b1a] rounded-r-[3rem] overflow-hidden shadow-[40px_0_80px_-20px_rgba(0,0,0,0.05)] z-40 shrink-0">
+<div class="flex flex-col h-full py-10 gap-8">
+<div class="px-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-[#296654] font-headline tracking-tight">心语泉</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">数字疗愈空间</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<!-- Active Tab: AI 咨询师 (Based on Task Context) -->
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="self_improvement">self_improvement</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">觉察中心</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">时光轴</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">洞察报告</span>
+</a>
+<a class="bg-[#296654] text-[#c5ffe9] rounded-full mx-4 px-6 py-4 flex items-center gap-4 shadow-lg shadow-[#296654]/20 transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">AI 咨询师</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-2">
+<button class="w-full py-4 px-6 bg-secondary-container text-on-secondary-container rounded-full font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    开启今日觉察
+                </button>
+<div class="pt-4 border-t border-outline-variant/10 flex flex-col gap-1">
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-2 px-6 py-3 flex items-center gap-4 hover:bg-[#ffd1dc]/30 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">设置</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-2 px-6 py-3 flex items-center gap-4 hover:bg-[#ffd1dc]/30 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm tracking-wide">帮助</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-grow flex flex-col relative h-screen overflow-hidden">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="glass-nav fixed top-0 right-0 left-0 md:left-72 z-50 flex justify-between items-center px-8 h-20 max-w-[1920px] mx-auto tonal-transition">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<h2 class="text-2xl font-bold text-[#296654] dark:text-[#c5ffe9] tracking-tight font-headline">AI 心理对话</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-on-surface-variant/40" placeholder="搜索对话历史..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-primary-dim hover:bg-primary-container/30 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="Portrait of a calm young woman with soft lighting and natural skin texture for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4mG1Wdb7Y0wMlhIrE1Omole49wclqWxV84897hvk-IKdHaygkVZoD94A8QZGvHLU9KH387XZbXf50yybvna4u__ZbKaTyhWVB3T9AQd7Hk4RKIgboujgcB050HfM3GWsegK3SKQWF63Ql-H-pgYNtjbZttCxwuBS4psKa3iXXgtBrA4GE9XRWA1hiURDC0IbPuAfvCGORRA4thpbd-5xPfgx97y7Y9KKHYL02fInb01IRm-waylaf5uQeMWiD7-QQGjNPbGQpAN8"/>
+</button>
+</div>
+</header>
+<!-- Chat Content Area -->
+<section class="flex-grow flex pt-20 overflow-hidden">
+<!-- Messages (The Focus Well) -->
+<div class="flex-grow flex flex-col bg-surface-container-low/50 relative overflow-hidden">
+<div class="flex-grow overflow-y-auto px-6 py-8 space-y-8 hide-scrollbar">
+<!-- System Date -->
+<div class="flex justify-center">
+<span class="px-4 py-1 bg-surface-variant/30 text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">今天 14:30</span>
+</div>
+<!-- AI Message: Healing, Supportive, Non-judgmental -->
+<div class="flex items-start gap-4 max-w-[85%]">
+<div class="w-10 h-10 rounded-full bg-primary flex-shrink-0 flex items-center justify-center shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="bg-primary-container text-on-primary-container px-6 py-4 rounded-3xl rounded-tl-none shadow-sm">
+<p class="body-lg leading-relaxed">下午好。我感觉到你今天的心情似乎带着一点像薄荷般的微凉，是有些疲惫，还是在为何事感到困扰呢？没关系，这里是一个完全属于你的安全岛屿，你可以慢慢说，我会一直在这里倾听。</p>
+</div>
+<span class="label-md text-on-surface-variant/40 ml-2">心语泉 AI · 刚刚</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start justify-end gap-4 ml-auto max-w-[85%]">
+<div class="flex flex-col items-end gap-2">
+<div class="bg-tertiary-container text-on-tertiary-container px-6 py-4 rounded-3xl rounded-tr-none shadow-sm">
+<p class="body-lg leading-relaxed">谢谢你。其实最近工作压力有点大，总觉得不论怎么努力都达不到预期的目标。那种无力感让我觉得很挫败，好像掉进了一个灰色的深潭里。</p>
+</div>
+<span class="label-md text-on-surface-variant/40 mr-2">你 · 14:32</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-tertiary/20 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up profile of a young woman with a thoughtful expression in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqFVa0zInosUdlCBD1g38YCDHO3OUGHAG-iK5TR5cnEdpURXv9kDqWwfVAdp9JToKVvoTqBjXApsYst1JwWRoUeyVyBVvckZWkGCk3bdVGv53v-EDvGPUX-c_YCsCcCTAb0FKdbRDzbjcIX-WQ--hEpGP-CIkcLu3mOpcvvnXhcNKjOsPO0KQW1kap_orJG6_J98orRCTDHLmPHiTSsgabx3_QP4lJYQG-rAzpfRLbOLEl60273coELhPIRF_HNgn0jgT5LmjKOsM"/>
+</div>
+</div>
+<!-- AI Message -->
+<div class="flex items-start gap-4 max-w-[85%]">
+<div class="w-10 h-10 rounded-full bg-primary flex-shrink-0 flex items-center justify-center shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="bg-primary-container text-on-primary-container px-6 py-4 rounded-3xl rounded-tl-none shadow-sm">
+<p class="body-lg leading-relaxed">听到你描述的“灰色深潭”，我能感受到那种沉重和寒意。在不断努力却看不见出口时，感到无力是非常自然且合理的反应。这并不是因为你不够好，而是你这颗温柔的心在提醒它需要休息了。</p>
+<p class="body-lg leading-relaxed mt-3">如果现在我们能给这个“灰色的深潭”投进一点光，你希望那道光是什么颜色的？或者，它代表着什么样的支持？</p>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/10 rounded-full text-sm text-primary hover:bg-primary-container/20 transition-all">我想被理解</button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/10 rounded-full text-sm text-primary hover:bg-primary-container/20 transition-all">我想寻找出口</button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/10 rounded-full text-sm text-primary hover:bg-primary-container/20 transition-all">只是想被听见</button>
+</div>
+<span class="label-md text-on-surface-variant/40 ml-2">心语泉 AI · 14:33</span>
+</div>
+</div>
+</div>
+<!-- Input Area (Pill Shaped & Floating) -->
+<div class="p-6 md:p-10">
+<div class="max-w-4xl mx-auto relative group">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-2xl group-focus-within:bg-primary/10 transition-all duration-500"></div>
+<div class="relative bg-surface-container-lowest border border-outline-variant/20 rounded-full px-4 py-3 flex items-center gap-3 shadow-xl shadow-on-surface/5">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-tertiary hover:bg-tertiary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-on-surface body-lg placeholder:text-on-surface-variant/30" placeholder="在这里分享你的感受..." type="text"/>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<div class="mt-4 flex justify-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant/40 text-[10px] font-bold uppercase tracking-widest">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                端对端加密安全环境
+                            </div>
+<div class="flex items-center gap-2 text-on-surface-variant/40 text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-xs" data-icon="verified_user">verified_user</span>
+                                24/7 全天候陪伴
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Context Sidebar (Bento Style) -->
+<aside class="hidden xl:flex flex-col w-96 p-8 gap-6 border-l border-outline-variant/10 bg-surface">
+<div class="space-y-1">
+<h3 class="text-xl font-bold font-headline text-secondary">今日心境画像</h3>
+<p class="text-sm text-on-surface-variant/60">根据对话实时生成的洞察</p>
+</div>
+<!-- Emotional Trend Card -->
+<div class="bg-surface-container-low rounded-xl p-6 space-y-4">
+<div class="flex justify-between items-center">
+<span class="label-md font-bold uppercase tracking-wider text-on-surface-variant">当前情绪</span>
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary rounded-full text-[10px] font-bold">寻求支撑</span>
+</div>
+<div class="flex items-end gap-1 h-20">
+<div class="flex-grow bg-primary/20 h-[40%] rounded-t-lg"></div>
+<div class="flex-grow bg-primary/40 h-[60%] rounded-t-lg"></div>
+<div class="flex-grow bg-tertiary/30 h-[85%] rounded-t-lg"></div>
+<div class="flex-grow bg-tertiary/50 h-[70%] rounded-t-lg"></div>
+<div class="flex-grow bg-secondary/30 h-[45%] rounded-t-lg"></div>
+<div class="flex-grow bg-primary/20 h-[30%] rounded-t-lg"></div>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant/80 italic">“像是在灰色的深潭里寻找光，渴望被听见与被理解。”</p>
+</div>
+<!-- Theme Cloud -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm space-y-4">
+<h4 class="text-sm font-bold text-on-surface">核心关注主题</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-primary/5 text-primary-dim rounded-full text-xs font-medium border border-primary/10">职业成就感</span>
+<span class="px-4 py-2 bg-secondary/5 text-secondary-dim rounded-full text-xs font-medium border border-secondary/10">自我评价</span>
+<span class="px-4 py-2 bg-tertiary/5 text-tertiary-dim rounded-full text-xs font-medium border border-tertiary/10">内在压力</span>
+<span class="px-4 py-2 bg-primary/5 text-primary-dim rounded-full text-xs font-medium border border-primary/10">寻求安宁</span>
+</div>
+</div>
+<!-- Past Insights -->
+<div class="flex-grow space-y-4">
+<h4 class="text-sm font-bold text-on-surface">近期觉察摘要</h4>
+<div class="space-y-3">
+<div class="group p-4 bg-surface-container-low rounded-xl hover:bg-primary-container/20 transition-all cursor-pointer">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="history_edu">history_edu</span>
+<span class="text-[10px] font-bold text-on-surface-variant/40">3天前 · 周二</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium group-hover:text-primary transition-colors">关于“社交边界感”的探讨</p>
+</div>
+<div class="group p-4 bg-surface-container-low rounded-xl hover:bg-primary-container/20 transition-all cursor-pointer">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="history_edu">history_edu</span>
+<span class="text-[10px] font-bold text-on-surface-variant/40">1周前 · 上周五</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium group-hover:text-primary transition-colors">深夜里的焦虑情绪疏导</p>
+</div>
+</div>
+</div>
+<!-- Footer Card -->
+<div class="mt-auto relative rounded-xl overflow-hidden aspect-video group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Serene landscape of misty morning forest with soft green tones and tranquil atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByTW0bcYNNb19Ixqj46_VzcERTNIkk3eedbW4c3o1O9Pv_fS10FuVu2CY6J0Ta1J6dXZWSernqsjmiAbtAK---h9uzhJyMtBaZ4lHJxKL6dYL84z2afrkf8_Qf1ymTlSou0e683tDyiTWvm6lr6K6KoDhBiu8q9X7eFrVqOOyyiuZDxk7eDk98AjVCcZNS6AKDLEWLiBtNNgtVDdqK4l4o583WYw8CqeKwAlQICap0ETRvLXkW91NIdAC4a8N8aZ5UJ_5uv67W9RA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-4">
+<p class="text-on-primary text-[10px] uppercase font-bold tracking-widest opacity-80 mb-1">每日寄语</p>
+<p class="text-on-primary text-xs italic">“即使在深潭中，你也拥有一双可以划向光明的双桨。”</p>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Mobile Navigation Shell (Authority: JSON/Logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-[#f7f6f3]/80 backdrop-blur-xl flex items-center justify-around px-4 z-50 tonal-transition">
+<a class="flex flex-col items-center gap-1 text-[#2e2f2d]/60" href="#">
+<span class="material-symbols-outlined" data-icon="self_improvement">self_improvement</span>
+<span class="text-[10px] font-medium font-label">觉察</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#2e2f2d]/60" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="text-[10px] font-medium font-label">时光</span>
+</a>
+<div class="relative -top-8">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl shadow-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-[#296654] font-semibold border-t-2 border-[#296654] pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-[10px] font-medium font-label">咨询</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#2e2f2d]/60" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-medium font-label">我的</span>
+</a>
+</nav>
+</body></html>
+
+<!-- 历程时间轴 -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>心语泉 - 时光轴</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffefee",
+              "error": "#b31b25",
+              "on-primary-fixed": "#004535",
+              "surface-container-low": "#f1f1ee",
+              "primary-container": "#acead3",
+              "on-surface": "#2e2f2d",
+              "tertiary": "#2c5f87",
+              "tertiary-container": "#a1d1fe",
+              "surface-container": "#e8e8e5",
+              "on-secondary": "#ffeff1",
+              "on-primary": "#c5ffe9",
+              "surface": "#f7f6f3",
+              "on-tertiary-fixed": "#003351",
+              "surface-container-high": "#e3e3df",
+              "on-secondary-fixed-variant": "#714e58",
+              "primary": "#296654",
+              "surface-variant": "#ddddd9",
+              "on-secondary-container": "#66454e",
+              "on-secondary-fixed": "#52333c",
+              "inverse-primary": "#bffee6",
+              "error-container": "#fb5151",
+              "secondary-container": "#ffd1dc",
+              "on-surface-variant": "#5b5c5a",
+              "on-error-container": "#570008",
+              "on-tertiary-fixed-variant": "#1a5177",
+              "outline": "#767775",
+              "inverse-surface": "#0d0f0d",
+              "tertiary-fixed": "#a1d1fe",
+              "primary-dim": "#1b5948",
+              "on-primary-fixed-variant": "#256250",
+              "on-primary-container": "#195847",
+              "error-dim": "#9f0519",
+              "secondary-fixed": "#ffd1dc",
+              "secondary-fixed-dim": "#f0c3ce",
+              "tertiary-dim": "#1d537a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#9edbc5",
+              "on-tertiary": "#ebf3ff",
+              "outline-variant": "#adadab",
+              "surface-tint": "#296654",
+              "background": "#f7f6f3",
+              "surface-bright": "#f7f6f3",
+              "surface-container-highest": "#ddddd9",
+              "primary-fixed": "#acead3",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary-fixed-dim": "#93c3ef",
+              "on-tertiary-container": "#0a476d",
+              "secondary": "#75525b",
+              "on-background": "#2e2f2d",
+              "surface-dim": "#d4d5d1",
+              "secondary-dim": "#684650"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f7f6f3;
+            color: #2e2f2d;
+            margin: 0;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="hidden md:flex flex-col h-screen w-72 rounded-r-[3rem] overflow-hidden bg-[#f1f1ee] dark:bg-[#1a1b1a] sticky top-0 py-10 gap-8 shadow-[40px_0_80px_-20px_rgba(0,0,0,0.05)] z-50">
+<div class="px-8 mb-4">
+<h1 class="text-xl font-black text-[#296654] font-headline tracking-tight">心语泉</h1>
+<p class="text-xs text-on-surface-variant opacity-70 mt-1">数字疗愈空间</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">self_improvement</span>
+<span class="font-label text-sm tracking-wide">觉察中心</span>
+</a>
+<a class="bg-[#296654] text-[#c5ffe9] rounded-full mx-4 px-6 py-4 flex items-center gap-4 shadow-lg shadow-[#296654]/20 ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label text-sm tracking-wide">时光轴</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label text-sm tracking-wide">洞察报告</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label text-sm tracking-wide">AI 咨询师</span>
+</a>
+</nav>
+<div class="px-8 mt-auto">
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-md hover:opacity-90 transition-opacity">
+                开启今日觉察
+            </button>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-sm tracking-wide">设置</span>
+</a>
+<a class="text-[#75525b] dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 dark:hover:bg-[#296654]/20 rounded-full transition-all ease-in-out duration-300 transform active:scale-98" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label text-sm tracking-wide">帮助</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col bg-surface min-h-screen relative">
+<!-- TopNavBar Anchor -->
+<header class="bg-[#f7f6f3]/70 backdrop-blur-xl flex justify-between items-center w-full px-8 h-20 max-w-[1920px] mx-auto sticky top-0 z-40 tonal-transition">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-bold text-[#296654] tracking-tight font-headline">历程时间轴</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body ml-2 w-48" placeholder="搜索回忆..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface hover:bg-surface-container transition-colors rounded-full scale-95 duration-200 active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface hover:bg-surface-container transition-colors rounded-full scale-95 duration-200 active:opacity-80">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Timeline Section -->
+<div class="px-8 py-12 max-w-5xl mx-auto w-full">
+<!-- Filters & Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">JOURNEY LOG</span>
+<h3 class="text-4xl font-headline font-extrabold text-on-surface leading-tight -tracking-[0.02em]">追踪你的心理成长</h3>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 hide-scrollbar w-full md:w-auto">
+<button class="bg-tertiary-container text-on-tertiary-container px-6 py-2 rounded-full font-label text-sm whitespace-nowrap shadow-sm">全部心情</button>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2 rounded-full font-label text-sm whitespace-nowrap hover:bg-secondary-container transition-colors">喜悦</button>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2 rounded-full font-label text-sm whitespace-nowrap hover:bg-tertiary-container transition-colors">平静</button>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2 rounded-full font-label text-sm whitespace-nowrap hover:bg-secondary-container transition-colors">忧郁</button>
+</div>
+</div>
+<!-- Vertical Timeline Structure -->
+<div class="relative ml-4 md:ml-12">
+<!-- Center Line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-container-highest rounded-full"></div>
+<!-- Timeline Entry 1 -->
+<div class="relative pl-12 pb-20">
+<!-- Timeline Node -->
+<div class="absolute left-[-12px] top-0 w-7 h-7 bg-primary rounded-full border-4 border-surface shadow-md"></div>
+<!-- Content Card (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-3 pt-1">
+<p class="text-2xl font-headline font-bold text-on-surface">2023.10.24</p>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider">上午 10:30</p>
+</div>
+<div class="lg:col-span-8 bg-secondary-container p-8 rounded-xl lg:rounded-[3rem] shadow-sm relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<!-- Background Accent -->
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/20 rounded-full blur-3xl group-hover:bg-white/30 transition-all"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-white/60 backdrop-blur px-4 py-1 rounded-full text-secondary font-bold text-xs">个人成长</span>
+<div class="flex items-center gap-2">
+<span class="text-xs font-label text-secondary-dim">强度：高</span>
+<div class="w-12 h-1.5 bg-secondary-fixed-dim rounded-full">
+<div class="h-full w-full bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm border border-secondary/10">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">mood</span>
+</div>
+<div>
+<h4 class="text-xl font-headline font-bold text-on-secondary-container mb-3">晨间冥想的突破</h4>
+<p class="text-on-secondary-container opacity-80 leading-relaxed font-body">
+                                            在今天的静坐中，我第一次感受到了那种“纯粹的觉知”。不再被琐碎的念头牵着走，而是像在岸边观察流动的河水一样。这种掌控感让我在接下来的工作中非常专注。
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Entry 2 -->
+<div class="relative pl-12 pb-20">
+<div class="absolute left-[-12px] top-0 w-7 h-7 bg-tertiary rounded-full border-4 border-surface shadow-md"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-3 pt-1">
+<p class="text-2xl font-headline font-bold text-on-surface">2023.10.22</p>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider">下午 16:15</p>
+</div>
+<div class="lg:col-span-8 bg-tertiary-container p-8 rounded-xl lg:rounded-[3rem] shadow-sm relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-white/20 rounded-full blur-3xl group-hover:bg-white/30 transition-all"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-white/60 backdrop-blur px-4 py-1 rounded-full text-tertiary font-bold text-xs">情绪波动</span>
+<div class="flex items-center gap-2">
+<span class="text-xs font-label text-tertiary-dim">强度：中</span>
+<div class="w-12 h-1.5 bg-tertiary-fixed-dim rounded-full">
+<div class="h-full w-2/3 bg-tertiary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm border border-tertiary/10">
+<span class="material-symbols-outlined text-4xl text-tertiary" style="font-variation-settings: 'FILL' 1;">sentiment_neutral</span>
+</div>
+<div>
+<h4 class="text-xl font-headline font-bold text-on-tertiary-container mb-3">关于未来的迷茫</h4>
+<p class="text-on-tertiary-container opacity-80 leading-relaxed font-body">
+                                            下午整理文档时突然产生了一种虚无感。觉得手头的工作并没有真正的意义。但通过深呼吸和自省，我意识到这只是身体疲劳带来的负面投射，并非事实。
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Entry 3 -->
+<div class="relative pl-12 pb-20">
+<div class="absolute left-[-12px] top-0 w-7 h-7 bg-primary-fixed-dim rounded-full border-4 border-surface shadow-md"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-3 pt-1">
+<p class="text-2xl font-headline font-bold text-on-surface">2023.10.20</p>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider">晚上 21:00</p>
+</div>
+<div class="lg:col-span-8 bg-surface-container-low p-8 rounded-xl lg:rounded-[3rem] shadow-sm relative overflow-hidden group hover:shadow-xl transition-all duration-300">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-primary/10 px-4 py-1 rounded-full text-primary font-bold text-xs">感恩日记</span>
+<div class="flex items-center gap-2">
+<span class="text-xs font-label text-on-surface-variant">强度：低</span>
+<div class="w-12 h-1.5 bg-surface-variant rounded-full">
+<div class="h-full w-1/3 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shrink-0 shadow-sm border border-primary/10">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h4 class="text-xl font-headline font-bold text-on-surface mb-3">与老友的通话</h4>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                                            接到了久未联系的朋友电话。简单聊了聊近况，发现彼此都在努力生活。这种连接感让我感到非常温暖，意识到社交支持的重要性。
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Action -->
+<div class="flex justify-center mt-8">
+<button class="flex items-center gap-2 text-primary font-bold hover:scale-105 transition-transform bg-primary-container px-10 py-4 rounded-full">
+<span>回顾更早的记忆</span>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Footer Decoration / Zen Element -->
+<div class="mt-20 px-8 pb-12 flex flex-col items-center">
+<div class="w-24 h-1 bg-surface-variant rounded-full mb-8"></div>
+<p class="text-on-surface-variant opacity-40 font-label text-xs tracking-widest text-center">
+                每一刻的记录，都是自愈的开始
+            </p>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only Anchor) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-xl flex justify-around items-center h-20 px-6 z-50 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">self_improvement</span>
+<span class="text-[10px] font-label">觉察</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timeline</span>
+<span class="text-[10px] font-label font-bold">时光轴</span>
+</button>
+<div class="-mt-12 bg-primary w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-white">
+<span class="material-symbols-outlined text-white">add</span>
+</div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label">报告</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label">我的</span>
+</button>
+</nav>
+</body></html>
+
+<!-- 情绪统计看板 -->
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>情绪统计看板 - 心语泉</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffefee",
+              "error": "#b31b25",
+              "on-primary-fixed": "#004535",
+              "surface-container-low": "#f1f1ee",
+              "primary-container": "#acead3",
+              "on-surface": "#2e2f2d",
+              "tertiary": "#2c5f87",
+              "tertiary-container": "#a1d1fe",
+              "surface-container": "#e8e8e5",
+              "on-secondary": "#ffeff1",
+              "on-primary": "#c5ffe9",
+              "surface": "#f7f6f3",
+              "on-tertiary-fixed": "#003351",
+              "surface-container-high": "#e3e3df",
+              "on-secondary-fixed-variant": "#714e58",
+              "primary": "#296654",
+              "surface-variant": "#ddddd9",
+              "on-secondary-container": "#66454e",
+              "on-secondary-fixed": "#52333c",
+              "inverse-primary": "#bffee6",
+              "error-container": "#fb5151",
+              "secondary-container": "#ffd1dc",
+              "on-surface-variant": "#5b5c5a",
+              "on-error-container": "#570008",
+              "on-tertiary-fixed-variant": "#1a5177",
+              "outline": "#767775",
+              "inverse-surface": "#0d0f0d",
+              "tertiary-fixed": "#a1d1fe",
+              "primary-dim": "#1b5948",
+              "on-primary-fixed-variant": "#256250",
+              "on-primary-container": "#195847",
+              "error-dim": "#9f0519",
+              "secondary-fixed": "#ffd1dc",
+              "secondary-fixed-dim": "#f0c3ce",
+              "tertiary-dim": "#1d537a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#9edbc5",
+              "on-tertiary": "#ebf3ff",
+              "outline-variant": "#adadab",
+              "surface-tint": "#296654",
+              "background": "#f7f6f3",
+              "surface-bright": "#f7f6f3",
+              "surface-container-highest": "#ddddd9",
+              "primary-fixed": "#acead3",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary-fixed-dim": "#93c3ef",
+              "on-tertiary-container": "#0a476d",
+              "secondary": "#75525b",
+              "on-background": "#2e2f2d",
+              "surface-dim": "#d4d5d1",
+              "secondary-dim": "#684650"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(247, 246, 243, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .mask-image-radial {
+            mask-image: radial-gradient(circle, black 0%, transparent 80%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Sidebar (Shared Component) -->
+<aside class="fixed left-0 top-0 hidden md:flex h-screen w-72 bg-surface-container-low dark:bg-[#1a1b1a] rounded-r-xl overflow-hidden flex-col py-10 gap-8 shadow-[40px_0_80px_-20px_rgba(0,0,0,0.05)] z-40">
+<div class="px-8 flex flex-col gap-2">
+<h1 class="text-xl font-black text-primary tracking-tight font-headline">心语泉</h1>
+<p class="text-xs text-on-surface-variant font-label tracking-wide opacity-70">数字疗愈空间</p>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="text-secondary dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-secondary-container/30 rounded-full transition-all duration-300 transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="self_improvement">self_improvement</span>
+<span class="font-label font-medium">觉察中心</span>
+</a>
+<a class="text-secondary dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-secondary-container/30 rounded-full transition-all duration-300 transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="font-label font-medium">时光轴</span>
+</a>
+<a class="bg-primary text-on-primary rounded-full mx-4 px-6 py-4 flex items-center gap-4 shadow-lg shadow-primary/20 transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label font-semibold">洞察报告</span>
+</a>
+<a class="text-secondary dark:text-[#ffd1dc] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-secondary-container/30 rounded-full transition-all duration-300 transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label font-medium">AI 咨询师</span>
+</a>
+</nav>
+<div class="px-8 mb-4">
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-full font-label font-bold text-sm hover:opacity-90 transition-opacity active:scale-95">
+                开启今日觉察
+            </button>
+</div>
+<footer class="mt-auto flex flex-col gap-2 border-t border-outline-variant/10 pt-6">
+<a class="text-secondary opacity-70 mx-4 px-6 py-3 flex items-center gap-4 hover:bg-secondary-container/20 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label">设置</span>
+</a>
+<a class="text-secondary opacity-70 mx-4 px-6 py-3 flex items-center gap-4 hover:bg-secondary-container/20 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label">帮助</span>
+</a>
+</footer>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 min-h-screen p-6 md:p-12 lg:p-16">
+<!-- Header / Navigation Bar (Shared Style) -->
+<header class="flex justify-between items-center w-full h-20 mb-12">
+<div>
+<h2 class="text-3xl font-headline font-bold text-primary tracking-tight">情绪统计看板</h2>
+<p class="text-on-surface-variant font-body mt-1">你的心灵天气预报，看见每一个起伏的情绪。</p>
+</div>
+<!-- View Toggles -->
+<div class="bg-surface-container-low p-1.5 rounded-full flex gap-1">
+<button class="px-6 py-2 rounded-full text-sm font-label font-medium transition-all duration-300 hover:bg-surface text-on-surface-variant">所有记录</button>
+<button class="px-6 py-2 rounded-full text-sm font-label font-medium transition-all duration-300 hover:bg-surface text-on-surface-variant">一个月</button>
+<button class="px-6 py-2 rounded-full text-sm font-label font-semibold bg-surface-container-lowest text-primary shadow-sm">过去一周</button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Hero Stats: Emotion Donut (Occupies Left Top) -->
+<div class="md:col-span-5 bg-surface-container-lowest rounded-xl p-10 flex flex-col items-center justify-between shadow-sm relative overflow-hidden group">
+<div class="w-full mb-8">
+<h3 class="text-xl font-headline font-semibold text-on-surface">主要情绪分布</h3>
+<p class="text-sm text-on-surface-variant font-body mt-1">过去7天核心情绪占比</p>
+</div>
+<!-- SVG Donut Chart Mockup -->
+<div class="relative w-64 h-64 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#f1f1ee" stroke-width="12"></circle>
+<!-- Pie slices -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#acead3" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="12"></circle> <!-- 75% -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#ffd1dc" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-width="12"></circle> <!-- 25% part -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#a1d1fe" stroke-dasharray="251.2" stroke-dashoffset="230" stroke-width="12"></circle> <!-- small part -->
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-headline font-bold text-primary">78%</span>
+<span class="text-xs font-label text-on-surface-variant font-medium">愉悦度</span>
+</div>
+</div>
+<div class="w-full mt-10 grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-sm font-label text-on-surface-variant">平和 (42%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="text-sm font-label text-on-surface-variant">喜悦 (25%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+<span class="text-sm font-label text-on-surface-variant">忧虑 (18%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="text-sm font-label text-on-surface-variant">其他 (15%)</span>
+</div>
+</div>
+</div>
+<!-- Emotion Intensity Trend (Occupies Right Top Large Area) -->
+<div class="md:col-span-7 bg-surface-container-lowest rounded-xl p-10 shadow-sm overflow-hidden flex flex-col h-full">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-xl font-headline font-semibold text-on-surface">情绪能量趋势</h3>
+<p class="text-sm text-on-surface-variant font-body mt-1">24小时动态心境波动</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs font-label text-on-surface-variant">能量值</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-xs font-label text-on-surface-variant">压力值</span>
+</div>
+</div>
+</div>
+<!-- Simple Line Graph Visual -->
+<div class="flex-grow flex items-end gap-2 pb-6 px-2">
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[60%] rounded-t-full transition-all duration-1000 group-hover:h-[70%]"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[45%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[85%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[30%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[65%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[90%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full bg-primary-container/20 rounded-full h-48 relative overflow-hidden flex items-end">
+<div class="w-full bg-primary-container h-[55%] rounded-t-full"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-on-surface-variant">Sun</span>
+</div>
+</div>
+<div class="mt-4 pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+<span class="text-xs font-body text-on-surface-variant italic">“周三似乎是你的能量峰值期，继续保持这种状态。”</span>
+<button class="text-xs font-label font-bold text-primary flex items-center gap-1">
+                        查看详细图表 <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Belief Cloud (Word Cloud) - Full Width Bottom -->
+<div class="md:col-span-12 bg-surface-container-low rounded-xl p-10 overflow-hidden relative min-h-[400px] flex flex-col justify-center">
+<div class="absolute top-10 left-10 z-10">
+<h3 class="text-xl font-headline font-semibold text-on-surface">认知觉察云</h3>
+<p class="text-sm text-on-surface-variant font-body mt-1">频繁出现的自动思维与信念</p>
+</div>
+<!-- Word Cloud Visual -->
+<div class="flex flex-wrap items-center justify-center gap-6 max-w-4xl mx-auto">
+<div class="px-8 py-3 bg-surface-container-lowest rounded-full text-primary font-headline font-bold text-2xl shadow-sm transform hover:scale-110 transition-transform">我应该做得更好</div>
+<div class="px-6 py-2 bg-secondary-container/40 rounded-full text-secondary font-headline font-medium text-lg">如果不努力就会失败</div>
+<div class="px-5 py-2 bg-primary-container/50 rounded-full text-primary-dim font-headline font-semibold text-xl">其他人看起来都很轻松</div>
+<div class="px-7 py-3 bg-tertiary-container/40 rounded-full text-tertiary font-headline font-bold text-2xl">我不够好</div>
+<div class="px-4 py-2 bg-surface-variant/40 rounded-full text-on-surface-variant font-headline font-medium text-base">明天会很累</div>
+<div class="px-6 py-2 bg-secondary-container/20 rounded-full text-secondary-dim font-headline font-semibold text-lg">这不公平</div>
+<div class="px-9 py-4 bg-primary-container/30 rounded-full text-primary font-headline font-black text-3xl shadow-md border border-primary/10">太忙了没有时间</div>
+<div class="px-5 py-2 bg-tertiary-container/20 rounded-full text-tertiary-dim font-headline font-medium text-sm">总是出错</div>
+<div class="px-6 py-2 bg-surface-container-lowest/60 rounded-full text-primary-dim font-headline font-semibold text-lg">我想休息</div>
+</div>
+<!-- Background Soft Gradients for Depth -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute top-20 -left-20 w-64 h-64 bg-secondary-container/10 rounded-full blur-[80px]"></div>
+</div>
+<!-- Insight Cards (Bottom Grid) -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col gap-6 group hover:bg-primary-container/10 transition-colors">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">深层洞察</h4>
+<p class="text-sm text-on-surface-variant font-body mt-2 leading-relaxed">你的焦虑感通常在周二下午 14:00-16:00 达到顶峰，这可能与每周的部门例会有关。建议尝试在此之前进行 5 分钟的冥想。</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col gap-6 group hover:bg-secondary-container/10 transition-colors">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">疗愈进展</h4>
+<p class="text-sm text-on-surface-variant font-body mt-2 leading-relaxed">相比上个月，你使用的“积极语汇”增加了 15%。“感恩”和“放松”成为了本月的关键词，你的心境正在逐渐明朗。</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm flex flex-col gap-6 group hover:bg-tertiary-container/10 transition-colors">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg">AI 建议</h4>
+<p class="text-sm text-on-surface-variant font-body mt-2 leading-relaxed">基于你的信念云，我们为你定制了一套“反驳消极思维”的认知练习。点击开始今日的自我重塑之旅。</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Shared Logic) -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center transform hover:scale-110 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- Mobile Navigation (Responsive Pivot) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-header border-t border-outline-variant/10 px-6 py-4 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="self_improvement" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+<span class="text-[10px] font-label">觉察</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="text-[10px] font-label">时光</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-label">报告</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-[10px] font-label">AI</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-label">我的</span>
+</a>
+</nav>
+</body></html>
+
+<!-- 首页 - 觉察记录中心 -->
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>心语泉 - 觉察记录中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffefee",
+              "error": "#b31b25",
+              "on-primary-fixed": "#004535",
+              "surface-container-low": "#f1f1ee",
+              "primary-container": "#acead3",
+              "on-surface": "#2e2f2d",
+              "tertiary": "#2c5f87",
+              "tertiary-container": "#a1d1fe",
+              "surface-container": "#e8e8e5",
+              "on-secondary": "#ffeff1",
+              "on-primary": "#c5ffe9",
+              "surface": "#f7f6f3",
+              "on-tertiary-fixed": "#003351",
+              "surface-container-high": "#e3e3df",
+              "on-secondary-fixed-variant": "#714e58",
+              "primary": "#296654",
+              "surface-variant": "#ddddd9",
+              "on-secondary-container": "#66454e",
+              "on-secondary-fixed": "#52333c",
+              "inverse-primary": "#bffee6",
+              "error-container": "#fb5151",
+              "secondary-container": "#ffd1dc",
+              "on-surface-variant": "#5b5c5a",
+              "on-error-container": "#570008",
+              "on-tertiary-fixed-variant": "#1a5177",
+              "outline": "#767775",
+              "inverse-surface": "#0d0f0d",
+              "tertiary-fixed": "#a1d1fe",
+              "primary-dim": "#1b5948",
+              "on-primary-fixed-variant": "#256250",
+              "on-primary-container": "#195847",
+              "error-dim": "#9f0519",
+              "secondary-fixed": "#ffd1dc",
+              "secondary-fixed-dim": "#f0c3ce",
+              "tertiary-dim": "#1d537a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#9edbc5",
+              "on-tertiary": "#ebf3ff",
+              "outline-variant": "#adadab",
+              "surface-tint": "#296654",
+              "background": "#f7f6f3",
+              "surface-bright": "#f7f6f3",
+              "surface-container-highest": "#ddddd9",
+              "primary-fixed": "#acead3",
+              "inverse-on-surface": "#9d9d9a",
+              "tertiary-fixed-dim": "#93c3ef",
+              "on-tertiary-container": "#0a476d",
+              "secondary": "#75525b",
+              "on-background": "#2e2f2d",
+              "surface-dim": "#d4d5d1",
+              "secondary-dim": "#684650"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #f7f6f3;
+        font-family: 'Manrope', sans-serif;
+      }
+      .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 2rem;
+      }
+      .glass-nav {
+        background: rgba(247, 246, 243, 0.7);
+        backdrop-filter: blur(24px);
+      }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+<div class="flex justify-between items-center w-full px-8 h-20 max-w-[1920px] mx-auto">
+<div class="text-2xl font-bold text-[#296654] dark:text-[#c5ffe9] tracking-tight font-['Plus_Jakarta_Sans']">心语泉</div>
+<nav class="hidden md:flex gap-8 items-center font-['Plus_Jakarta_Sans'] font-medium">
+<a class="text-[#296654] dark:text-[#c5ffe9] font-semibold border-b-2 border-[#296654] py-1" href="#">觉察中心</a>
+<a class="text-[#2e2f2d]/60 dark:text-[#f7f6f3]/60 hover:text-[#296654] transition-colors duration-300" href="#">时光轴</a>
+<a class="text-[#2e2f2d]/60 dark:text-[#f7f6f3]/60 hover:text-[#296654] transition-colors duration-300" href="#">洞察报告</a>
+<a class="text-[#2e2f2d]/60 dark:text-[#f7f6f3]/60 hover:text-[#296654] transition-colors duration-300" href="#">AI 咨询师</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">person</span>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-20">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-5rem)] w-72 bg-[#f1f1ee] dark:bg-[#1a1b1a] rounded-r-[3rem] overflow-hidden fixed left-0 py-10 gap-8 shadow-[40px_0_80px_-20px_rgba(0,0,0,0.05)] font-['Plus_Jakarta_Sans'] text-sm tracking-wide">
+<div class="px-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<div>
+<div class="font-black text-[#296654] text-xl">心语泉</div>
+<div class="text-[10px] opacity-60">数字疗愈空间</div>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="bg-[#296654] text-[#c5ffe9] rounded-full mx-4 px-6 py-4 flex items-center gap-4 shadow-lg shadow-[#296654]/20 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+<span>觉察中心</span>
+</a>
+<a class="text-[#75525b] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 rounded-full transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span>时光轴</span>
+</a>
+<a class="text-[#75525b] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 rounded-full transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>洞察报告</span>
+</a>
+<a class="text-[#75525b] opacity-70 mx-4 px-6 py-4 flex items-center gap-4 hover:bg-[#ffd1dc]/30 rounded-full transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>AI 咨询师</span>
+</a>
+</nav>
+<div class="px-8 mt-auto flex flex-col gap-4">
+<button class="bg-primary text-on-primary rounded-full py-4 px-6 font-bold shadow-md hover:opacity-90 transition-opacity">
+                    开启今日觉察
+                </button>
+<div class="flex flex-col gap-2 border-t border-outline-variant/10 pt-4">
+<a class="text-[#75525b] opacity-70 flex items-center gap-4 px-2 py-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>设置</span>
+</a>
+<a class="text-[#75525b] opacity-70 flex items-center gap-4 px-2 py-2 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>帮助</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow lg:ml-72 px-8 py-12">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-5xl font-extrabold font-headline tracking-tight text-on-surface mb-4">今日觉察空间</h1>
+<p class="text-on-surface-variant text-lg font-body max-w-2xl">在这个宁静的角落，让我们一起将潜意识层面的波动转化为清晰的文字，治愈始于觉察。</p>
+</header>
+<div class="flex flex-col gap-10">
+<!-- Section 1: Objective Reality -->
+<section class="bg-surface-container-low rounded-xl p-10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-700"></div>
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">event_note</span>
+</div>
+<div class="flex-grow">
+<h2 class="text-xl font-bold font-headline mb-2">1. 客观事件发生 (The What)</h2>
+<p class="text-sm text-on-surface-variant mb-6 font-body">客观记录引发心理活动的特定事件，不带主观评价，例如时间、地点、相关人物和对话。</p>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-6 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant/60 min-h-[120px] transition-all" placeholder="何时、何地、发生了什么..."></textarea>
+</div>
+</div>
+</section>
+<!-- Section 2: Emotion & Intensity -->
+<section class="bg-surface-container-low rounded-xl p-10">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="flex-shrink-0 w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-on-secondary shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div class="flex-grow w-full">
+<h2 class="text-xl font-bold font-headline mb-2">2. 情绪状态与强度 (The Feeling)</h2>
+<p class="text-sm text-on-surface-variant mb-8 font-body">捕捉你此刻的真实感受，并衡量它们影响你的程度。</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 mb-10">
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">😡</span>
+<span class="text-xs font-bold text-on-secondary-container">愤怒</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">😨</span>
+<span class="text-xs font-bold text-on-secondary-container">恐惧</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest border-2 border-secondary-container transition-all group active:scale-95">
+<span class="text-3xl transition-all">😰</span>
+<span class="text-xs font-bold text-on-secondary-container">焦虑</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">😊</span>
+<span class="text-xs font-bold text-on-secondary-container">喜悦</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">😢</span>
+<span class="text-xs font-bold text-on-secondary-container">悲伤</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">🤢</span>
+<span class="text-xs font-bold text-on-secondary-container">厌恶</span>
+</button>
+<button class="flex flex-col items-center gap-3 p-4 rounded-lg bg-surface-container-lowest hover:bg-secondary-container transition-all group active:scale-95">
+<span class="text-3xl grayscale group-hover:grayscale-0 transition-all">😲</span>
+<span class="text-xs font-bold text-on-secondary-container">惊讶</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-6 bg-surface-container-lowest p-6 rounded-full">
+<span class="text-sm font-bold text-on-surface-variant px-4">情绪强度:</span>
+<div class="flex gap-4">
+<button class="px-8 py-2 rounded-full text-sm font-medium bg-secondary-container text-on-secondary-container shadow-sm">低</button>
+<button class="px-8 py-2 rounded-full text-sm font-medium hover:bg-secondary-container/50 transition-colors">中</button>
+<button class="px-8 py-2 rounded-full text-sm font-medium hover:bg-secondary-container/50 transition-colors">高</button>
+</div>
+<div class="ml-auto flex items-center gap-2">
+<input class="border-none bg-surface-container text-xs rounded-full px-4 py-2 focus:ring-1 focus:ring-secondary/30" placeholder="自定义情绪..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3 & 4: Thought & Belief (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<section class="bg-surface-container-low rounded-xl p-10 flex flex-col h-full">
+<div class="w-12 h-12 bg-tertiary rounded-full flex items-center justify-center text-on-tertiary shadow-lg shadow-tertiary/20 mb-6">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h2 class="text-xl font-bold font-headline mb-2">3. 内在想法与自动思维</h2>
+<p class="text-sm text-on-surface-variant mb-6 font-body">当事件发生时，脑海中自动闪过的第一个念头是什么？如“我不行”、“他不在乎我”等负面认知。</p>
+<textarea class="w-full flex-grow bg-surface-container-lowest border-none rounded-lg p-6 focus:ring-2 focus:ring-tertiary/20 text-on-surface placeholder:text-outline-variant/60 min-h-[160px] transition-all" placeholder="那一刻我想到了..."></textarea>
+</section>
+<section class="bg-surface-container-high rounded-xl p-10 flex flex-col h-full relative overflow-hidden">
+<div class="absolute -bottom-8 -right-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]">lightbulb</span>
+</div>
+<div class="w-12 h-12 bg-secondary-dim rounded-full flex items-center justify-center text-on-secondary shadow-lg shadow-secondary-dim/20 mb-6">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h2 class="text-xl font-bold font-headline mb-2">4. 潜在信念与人生剧本</h2>
+<p class="text-sm text-on-surface-variant mb-6 font-body">问自己“为什么会这么想？”，深入探索这些想法背后的核心信念或惯性心理模式。</p>
+<textarea class="w-full flex-grow bg-surface-container-lowest border-none rounded-lg p-6 focus:ring-2 focus:ring-secondary/20 text-on-surface placeholder:text-outline-variant/60 min-h-[160px] transition-all" placeholder="这反映了我潜意识里的什么信念？"></textarea>
+</section>
+</div>
+<!-- Section 5: Body Sensations (Modern Chip Cloud) -->
+<section class="bg-surface-container-low rounded-xl p-10 overflow-hidden relative">
+<div class="editorial-grid">
+<div class="col-span-12 md:col-span-4">
+<div class="w-12 h-12 bg-primary-dim rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary-dim/20 mb-6">
+<span class="material-symbols-outlined">accessibility_new</span>
+</div>
+<h2 class="text-xl font-bold font-headline mb-2">5. 身体感官反应</h2>
+<p class="text-sm text-on-surface-variant font-body mb-6">觉察身体的紧张、心跳加速、呼吸急促等生理信号，连接身心反应。</p>
+</div>
+<div class="col-span-12 md:col-span-8 flex flex-wrap gap-4 items-center content-start">
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest hover:bg-primary-container text-on-surface transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">bolt</span>
+<span class="font-medium">心跳加快</span>
+</button>
+<button class="px-6 py-3 rounded-full bg-primary-container text-on-primary-container shadow-sm flex items-center gap-2 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">air</span>
+<span class="font-medium">呼吸短促</span>
+</button>
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest hover:bg-primary-container text-on-surface transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">waves</span>
+<span class="font-medium">肌肉紧绷</span>
+</button>
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest hover:bg-primary-container text-on-surface transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">water_drop</span>
+<span class="font-medium">手心出汗</span>
+</button>
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest hover:bg-primary-container text-on-surface transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">restaurant_menu</span>
+<span class="font-medium">胃部不适</span>
+</button>
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest hover:bg-primary-container text-on-surface transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:rotate-12 transition-transform">priority_high</span>
+<span class="font-medium">头晕目眩</span>
+</button>
+<div class="w-full mt-4">
+<input class="bg-transparent border-b border-outline-variant/30 focus:border-primary focus:ring-0 w-full md:w-1/2 text-sm py-2 px-0 italic" placeholder="+ 添加其他感官觉察" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Action & Reflection (Full Width Premium) -->
+<section class="bg-surface-container-low rounded-xl p-10 border-2 border-primary/5">
+<div class="flex flex-col md:flex-row gap-10">
+<div class="flex-grow">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">self_care</span>
+</div>
+<h2 class="text-xl font-bold font-headline">6. 行为行动与反思 (The Action/Reflection)</h2>
+</div>
+<p class="text-sm text-on-surface-variant mb-6 font-body">记录自己最终采取的行动，并思考“我实际的目标是什么？”及“接下来可以如何改善”。</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="flex flex-col gap-3">
+<label class="text-xs font-bold text-on-surface/50 uppercase tracking-widest px-2">所采取的行动</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-6 focus:ring-2 focus:ring-primary/20 text-on-surface min-h-[140px]" placeholder="我当时做了什么..."></textarea>
+</div>
+<div class="flex flex-col gap-3">
+<label class="text-xs font-bold text-on-surface/50 uppercase tracking-widest px-2">深度反思与未来</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-6 focus:ring-2 focus:ring-primary/20 text-on-surface min-h-[140px]" placeholder="如果重来一次，我会..."></textarea>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Decorative Card -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden mb-20 group">
+<img class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[3s]" data-alt="Dreamy soft focus of green forest canopy with gentle sunrays filtering through leaves creating a tranquil forest bath mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZVEovGGP22fR1wAMnlE4yAs-oO1cOmibuNqY4ORMLa00wJI7ZeJdKlMqZEyiTcWYJVJQY9YP5gzZwItTExZrGjp92LsQKxHVnMmPV3UJUcM3N0HAlxTOWAfFinZ3ycgtLpbQ4WiHeokrzPOY1l_niyMikml--f0ksqd1AGRXjgZsAbygA1GGcQzwb0fLrdk80kd39zB4nLrHF_bxYtqqstfQdcIlkpH7OjxBVPBbzwL_YfaJ9v8lfTa-Y58TOvXuCoG-CTgJ6jj4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#296654]/80 to-transparent flex items-center px-12">
+<div class="text-on-primary max-w-lg">
+<h3 class="text-2xl font-headline font-bold mb-2">“觉察是通往自由的第一步。”</h3>
+<p class="text-on-primary/80 font-body italic text-sm">— 每一份记录都是一次灵魂的深度呼吸。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-10 right-10 z-[100]">
+<button class="flex items-center gap-4 bg-primary text-on-primary px-10 py-5 rounded-full shadow-2xl shadow-primary/40 hover:scale-105 hover:bg-primary-dim active:scale-95 transition-all group">
+<span class="material-symbols-outlined font-bold group-hover:rotate-12 transition-transform">cloud_upload</span>
+<span class="font-headline font-extrabold tracking-wide text-lg">保存觉察记录</span>
+</button>
+</div>
+</body></html>
